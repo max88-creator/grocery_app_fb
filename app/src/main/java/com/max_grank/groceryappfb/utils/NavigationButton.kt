@@ -21,7 +21,7 @@ import com.max_grank.groceryappfb.ui.theme.LightGreen
 
 @Composable
 fun NavigationButton(
-    onAuth1Click: (String) -> Unit,
+    onNavigationClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     label: String
 ) {
@@ -31,7 +31,7 @@ fun NavigationButton(
             .height(60.dp)
             .background(LightGreen)
             .clickable{
-                onAuth1Click(Auth1NavData.toString())
+                onNavigationClick("")
             },
         contentAlignment = Alignment.Center
     ) {

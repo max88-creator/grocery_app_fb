@@ -45,20 +45,20 @@ fun Splash3_2(
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(153.dp))
+        Spacer(modifier = Modifier.height(175.dp))
         Box(
             modifier = Modifier
-                .padding(horizontal = 15.dp)
+                .padding(horizontal = 19.dp)
         ) {
             Image(
                 painter = painterResource(R.drawable.cuate3_2),
                 contentDescription = "cuate3_2",
                 modifier = Modifier
-                    .width(384.dp)
-                    .height(384.dp)
+                    .width(376.dp)
+                    .height(376.dp)
             )
         }
-        Spacer(modifier = Modifier.height(75.dp))
+        Spacer(modifier = Modifier.height(104.dp))
         Text(
             text = "Fast Delivery",
             style = TextStyle(
@@ -68,7 +68,7 @@ fun Splash3_2(
                 fontWeight = FontWeight(700)
             )
         )
-        Spacer(modifier = Modifier.height(35.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = "Lorem ipsum dolor sit amet, consetetur",
             style = TextStyle(
@@ -87,7 +87,7 @@ fun Splash3_2(
                 fontWeight = FontWeight(500)
             )
         )
-        Spacer(modifier = Modifier.height(41.dp))
+        Spacer(modifier = Modifier.height(47.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -109,9 +109,9 @@ fun Splash3_2(
                     }
             )
             Row() {
-                NavigationDot(isSelected = true)
-                Spacer(modifier = Modifier.width(5.dp))
                 NavigationDot(isSelected = false)
+                Spacer(modifier = Modifier.width(5.dp))
+                NavigationDot(isSelected = true)
                 Spacer(modifier = Modifier.width(5.dp))
                 NavigationDot(isSelected = false)
             }

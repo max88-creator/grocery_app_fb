@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.max_grank.groceryappfb.R
+import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.navigation.data.Auth1NavData
 import com.max_grank.groceryappfb.ui.theme.AppFontFamily
 import com.max_grank.groceryappfb.ui.theme.LightGreen
@@ -78,11 +79,12 @@ fun Splash1_4(
         }
         Column(
             modifier = Modifier
-                .padding(horizontal = 17.dp)
+                .padding(horizontal = 17.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 700.dp, start = 166.dp)
+                    .padding(top = 740.dp)
             ) {
                 NavigationDot(
                     isSelected = false
@@ -100,28 +102,12 @@ fun Splash1_4(
                     isSelected = true
                 )
             }
-            Spacer(modifier = Modifier.height(40.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp)
-                    .clip(shape = RoundedCornerShape(5.dp))
-                    .background(LightGreen)
-                    .clickable {
-                        onAuth1Click(Auth1NavData.toString())
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Get started",
-                    style = TextStyle(
-                        color = Color.White,
-                        fontFamily = AppFontFamily,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight(600)
-                    )
-                )
-            }
+            Spacer(modifier = Modifier.height(32.dp))
+            NavigationButton(
+                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
+                modifier = Modifier,
+                label = "Get started"
+            )
         }
     }
 }

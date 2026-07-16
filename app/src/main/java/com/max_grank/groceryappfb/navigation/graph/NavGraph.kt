@@ -5,34 +5,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.max_grank.groceryappfb.navigation.data.Auth1NavData
-import com.max_grank.groceryappfb.navigation.data.Auth1_LoginNavData
-import com.max_grank.groceryappfb.navigation.data.CartEmptyNavData
-import com.max_grank.groceryappfb.navigation.data.CartNavData
-import com.max_grank.groceryappfb.navigation.data.CreateAccountNavData
-import com.max_grank.groceryappfb.navigation.data.FilterCardNavData
-import com.max_grank.groceryappfb.navigation.data.ForgotPasswordNavData
-import com.max_grank.groceryappfb.navigation.data.OrderSuccessNavData
-import com.max_grank.groceryappfb.navigation.data.OtpNavData
-import com.max_grank.groceryappfb.navigation.data.PaymentMethodNavData
-import com.max_grank.groceryappfb.navigation.data.ShippingMethodNavData
-import com.max_grank.groceryappfb.navigation.data.Splash1_1NavData
-import com.max_grank.groceryappfb.navigation.data.Splash1_2NavData
-import com.max_grank.groceryappfb.navigation.data.Splash1_3NavData
-import com.max_grank.groceryappfb.navigation.data.Splash1_4NavData
-import com.max_grank.groceryappfb.navigation.data.Splash2_1NavData
-import com.max_grank.groceryappfb.navigation.data.Splash2_2NavData
-import com.max_grank.groceryappfb.navigation.data.Splash2_3NavData
-import com.max_grank.groceryappfb.navigation.data.Splash2_4NavData
-import com.max_grank.groceryappfb.navigation.data.Splash3_1NavData
-import com.max_grank.groceryappfb.navigation.data.Splash3_2NavData
-import com.max_grank.groceryappfb.navigation.data.Splash3_3NavData
-import com.max_grank.groceryappfb.navigation.data.WriteReviewNavData
+import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.screens.auth.Auth1
 import com.max_grank.groceryappfb.screens.auth.Auth1_Login
-import com.max_grank.groceryappfb.screens.create_account.CreateAccount
 import com.max_grank.groceryappfb.screens.auth.ForgotPassword
 import com.max_grank.groceryappfb.screens.auth.Otp
+import com.max_grank.groceryappfb.screens.create_account.CreateAccount
 import com.max_grank.groceryappfb.screens.delivery.ShippingMethod
 import com.max_grank.groceryappfb.screens.order_list.Cart
 import com.max_grank.groceryappfb.screens.order_list.FilterCard
@@ -57,192 +35,182 @@ import kotlinx.coroutines.delay
 @Composable
 fun NavGraph() {
     val navController = rememberNavController()
+
     NavHost(
-        navController,
-        startDestination = Splash1_1NavData
+        navController = navController,
+        startDestination = NavRoutes.Splash11.route
     ) {
-        composable<Splash1_1NavData> {
+        composable(route = NavRoutes.Splash11.route) {
             Splash1_1(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash1_2NavData)
+                navController.navigate(NavRoutes.Splash12.route)
             }
         }
-        composable<Splash1_2NavData> {
+
+        composable(route = NavRoutes.Splash12.route) {
             Splash1_2(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash1_3NavData)
+                navController.navigate(NavRoutes.Splash13.route)
             }
         }
-        composable<Splash1_3NavData> {
+
+        composable(route = NavRoutes.Splash13.route) {
             Splash1_3(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash1_4NavData)
+                navController.navigate(NavRoutes.Splash14.route)
             }
         }
-        composable<Splash1_4NavData> {
+
+        composable(route = NavRoutes.Splash14.route) {
             Splash1_4(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash2_1NavData)
+                navController.navigate(NavRoutes.Splash21.route)
             }
         }
-        composable<Splash2_1NavData> {
+
+        composable(route = NavRoutes.Splash21.route) {
             Splash2_1(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash2_2NavData)
+                navController.navigate(NavRoutes.Splash22.route)
             }
         }
-        composable<Splash2_2NavData> {
+
+        composable(route = NavRoutes.Splash22.route) {
             Splash2_2(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash2_3NavData)
+                navController.navigate(NavRoutes.Splash23.route)
             }
         }
-        composable<Splash2_3NavData> {
+
+        composable(route = NavRoutes.Splash23.route) {
             Splash2_3(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash2_4NavData)
+                navController.navigate(NavRoutes.Splash24.route)
             }
         }
-        composable<Splash2_4NavData> {
+
+        composable(route = NavRoutes.Splash24.route) {
             Splash2_4(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash3_1NavData)
+                navController.navigate(NavRoutes.Splash31.route)
             }
         }
-        composable<Splash3_1NavData> {
+
+        composable(route = NavRoutes.Splash31.route) {
             Splash3_1(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                },
-                onNextClick = {
-                    navController.navigate(Splash3_2NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
+                onNextClick = { navController.navigate(NavRoutes.Splash32.route) }
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash3_2NavData)
+                navController.navigate(NavRoutes.Splash32.route)
             }
         }
-        composable<Splash3_2NavData> {
+
+        composable(route = NavRoutes.Splash32.route) {
             Splash3_2(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                },
-                onNextClick = {
-                    navController.navigate(Splash3_3NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) },
+                onNextClick = { navController.navigate(NavRoutes.Splash33.route) }
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Splash3_3NavData)
+                navController.navigate(NavRoutes.Splash33.route)
             }
         }
-        composable<Splash3_3NavData> {
+
+        composable(route = NavRoutes.Splash33.route) {
             Splash3_3(
-                onAuth1Click = {
-                    navController.navigate(Auth1NavData)
-                }
+                onAuth1Click = { navController.navigate(NavRoutes.Auth1.route) }
+                // onNextClick тут нет, так как это последний экран цепочки
             )
-            LaunchedEffect(true) {
+            LaunchedEffect(Unit) {
                 delay(3000)
-                navController.navigate(Auth1NavData)
+                navController.navigate(NavRoutes.Auth1.route)
             }
         }
-        composable<Auth1NavData> {
+
+        composable(route = NavRoutes.Auth1.route) {
             Auth1(
-                onLogInClick = {
-                    navController.navigate(Auth1_LoginNavData)
-                },
-                onCreateAccountClick = {
-                    navController.navigate(CreateAccountNavData)
-                }
+                onLogInClick = { navController.navigate(NavRoutes.Auth1Login.route) },
+                onCreateAccountClick = { navController.navigate(NavRoutes.CreateAccount.route) }
             )
         }
-        composable<Auth1_LoginNavData> {
+
+        composable(route = NavRoutes.Auth1Login.route) {
             Auth1_Login(
-                onForgotPasswordClick = {
-                    navController.navigate(ForgotPasswordNavData)
-                },
-                onCreateAccountClick = {
-                    navController.navigate(CreateAccountNavData)
-                }
+                onForgotPasswordClick = { navController.navigate(NavRoutes.ForgotPassword.route) },
+                onCreateAccountClick = { navController.navigate(NavRoutes.CreateAccount.route) }
             )
         }
-        composable<CreateAccountNavData> {
+
+        composable(route = NavRoutes.CreateAccount.route) {
             CreateAccount(
-                onLogInClick = {
-                    navController.navigate(Auth1_LoginNavData)
-                }
+                onLogInClick = { navController.navigate(NavRoutes.Auth1Login.route) }
             )
         }
-        composable<ForgotPasswordNavData> {
+
+        composable(route = NavRoutes.ForgotPassword.route) {
             ForgotPassword()
         }
-        composable<OtpNavData> {
+
+        composable(route = NavRoutes.Otp.route) {
             Otp()
         }
-        composable<ShippingMethodNavData> {
+
+        // --- OTHER SCREENS ---
+        composable(route = NavRoutes.ShippingMethod.route) {
             ShippingMethod()
         }
-        composable<CartNavData> {
+
+        composable(route = NavRoutes.Cart.route) {
             Cart()
         }
-        composable<FilterCardNavData> {
+
+        composable(route = NavRoutes.FilterCard.route) {
             FilterCard()
         }
-        composable<OrderSuccessNavData> {
+
+        composable(route = NavRoutes.OrderSuccess.route) {
             OrderSuccess()
         }
-        composable<PaymentMethodNavData> {
+
+        composable(route = NavRoutes.PaymentMethod.route) {
             PaymentMethod()
         }
-        composable<WriteReviewNavData> {
+
+        composable(route = NavRoutes.WriteReview.route) {
             WriteReview()
         }
-        composable<CartEmptyNavData> {
+
+        composable(route = NavRoutes.CartEmpty.route) {
             CartEmpty()
         }
-        composable<CartEmptyNavData> {
+
+        composable(route = NavRoutes.Search.route) {
             Search()
         }
     }

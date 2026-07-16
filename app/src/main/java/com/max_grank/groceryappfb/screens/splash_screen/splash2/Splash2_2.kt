@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -27,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.max_grank.groceryappfb.R
+import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.navigation.data.Auth1NavData
 import com.max_grank.groceryappfb.ui.theme.AppFontFamily
 import com.max_grank.groceryappfb.ui.theme.LightGreen
@@ -57,14 +59,15 @@ fun Splash2_2(
         Box(
             modifier = Modifier
                 .padding(top = 478.dp)
-                .offset(x = (-0.1).dp)
+            //    .offset(x = (-0.1).dp)
         ) {
             Image(
-                painter = painterResource(R.drawable.vector5),
+                painter = painterResource(R.drawable.vector22),
                 contentDescription = "vector5",
                 modifier = Modifier
-                    .width(414.dp)
-                    .height(425.dp)
+                    .fillMaxWidth()
+                    .height(425.dp),
+                contentScale = ContentScale.Crop
             )
         }
         Box(
@@ -95,12 +98,17 @@ fun Splash2_2(
         }
         Column(
             modifier = Modifier
-                .padding(horizontal = 17.dp)
+                .padding(horizontal = 17.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 720.dp, start = 166.dp)
+                    .padding(top = 740.dp)
             ) {
+                NavigationDot(
+                    isSelected = false
+                )
+                Spacer(modifier = Modifier.width(4.dp))
                 NavigationDot(
                     isSelected = true
                 )
@@ -112,33 +120,13 @@ fun Splash2_2(
                 NavigationDot(
                     isSelected = false
                 )
-                Spacer(modifier = Modifier.width(4.dp))
-                NavigationDot(
-                    isSelected = false
-                )
             }
-            Spacer(modifier = Modifier.height(20.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp)
-                    .clip(shape = RoundedCornerShape(5.dp))
-                    .background(LightGreen)
-                    .clickable {
-                        onAuth1Click(Auth1NavData.toString())
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Get started",
-                    style = TextStyle(
-                        color = Color.White,
-                        fontFamily = AppFontFamily,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight(600)
-                    )
-                )
-            }
+            Spacer(modifier = Modifier.height(32.dp))
+            NavigationButton(
+                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
+                modifier = Modifier,
+                label = "Get started"
+            )
         }
     }
 }

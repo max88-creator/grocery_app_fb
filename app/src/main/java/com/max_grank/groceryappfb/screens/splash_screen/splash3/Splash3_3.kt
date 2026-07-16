@@ -44,20 +44,20 @@ fun Splash3_3(
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(153.dp))
+        Spacer(modifier = Modifier.height(173.dp))
         Box(
             modifier = Modifier
-                .padding(horizontal = 15.dp)
+                .padding(horizontal = 17.dp)
         ) {
             Image(
                 painter = painterResource(R.drawable.cuate3_3),
                 contentDescription = "cuate3_2",
                 modifier = Modifier
-                    .width(384.dp)
-                    .height(384.dp)
+                    .width(380.dp)
+                    .height(380.dp)
             )
         }
-        Spacer(modifier = Modifier.height(75.dp))
+        Spacer(modifier = Modifier.height(102.dp))
         Text(
             text = "Enjoy Quality Food",
             style = TextStyle(
@@ -67,7 +67,7 @@ fun Splash3_3(
                 fontWeight = FontWeight(700)
             )
         )
-        Spacer(modifier = Modifier.height(35.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = "Lorem ipsum dolor sit amet, consetetur",
             style = TextStyle(
@@ -86,7 +86,7 @@ fun Splash3_3(
                 fontWeight = FontWeight(500)
             )
         )
-        Spacer(modifier = Modifier.height(41.dp))
+        Spacer(modifier = Modifier.height(47.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -108,11 +108,11 @@ fun Splash3_3(
                     }
             )
             Row() {
+                NavigationDot(isSelected = false)
+                Spacer(modifier = Modifier.width(5.dp))
+                NavigationDot(isSelected = false)
+                Spacer(modifier = Modifier.width(5.dp))
                 NavigationDot(isSelected = true)
-                Spacer(modifier = Modifier.width(5.dp))
-                NavigationDot(isSelected = false)
-                Spacer(modifier = Modifier.width(5.dp))
-                NavigationDot(isSelected = false)
             }
             Text(
                 text = "Next",

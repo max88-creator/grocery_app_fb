@@ -45,7 +45,7 @@ fun Splash3_1(
         //verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(153.dp))
+        Spacer(modifier = Modifier.height(171.dp))
         Box(
             modifier = Modifier
                 .padding(horizontal = 15.dp)
@@ -58,7 +58,7 @@ fun Splash3_1(
                     .height(384.dp)
             )
         }
-        Spacer(modifier = Modifier.height(75.dp))
+        Spacer(modifier = Modifier.height(100.dp))
         Text(
             text = "Buy Grocery",
             style = TextStyle(
@@ -68,7 +68,7 @@ fun Splash3_1(
                 fontWeight = FontWeight(700)
             )
         )
-        Spacer(modifier = Modifier.height(35.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Text(
             text = "Lorem ipsum dolor sit amet, consetetur",
             style = TextStyle(
@@ -87,7 +87,7 @@ fun Splash3_1(
                 fontWeight = FontWeight(500)
             )
         )
-        Spacer(modifier = Modifier.height(41.dp))
+        Spacer(modifier = Modifier.height(47.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()

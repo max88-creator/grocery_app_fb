@@ -3,6 +3,7 @@ package com.max_grank.groceryappfb.screens.splash_screen.splash1
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.max_grank.groceryappfb.R
+import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.navigation.data.Auth1NavData
 import com.max_grank.groceryappfb.navigation.data.Auth1_LoginNavData
 import com.max_grank.groceryappfb.ui.theme.AppFontFamily
@@ -72,7 +74,6 @@ fun Splash1_1(
                     lineHeight = 1.3.em,
                     letterSpacing = 0.03.em,
                 )
-
             )
         }
         Box(
@@ -90,27 +91,40 @@ fun Splash1_1(
                     .height(50.dp)
             )
         }
-        Box(
+        Column (
             modifier = Modifier
-                .padding(top = 203.dp, start = 47.dp)
+                .padding(top = 203.dp, start = 47.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(
-                    R.drawable.paragraph1
-                ),
-                contentDescription = "paragraph1",
-                modifier = Modifier
-                    .width(320.dp)
-                    .height(46.dp)
+            Text(
+                text = "Lorem ipsum dolor sit amet, consetetur",
+                style = TextStyle(
+                    fontFamily = AppFontFamily,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight(500),
+                    letterSpacing = 0.03.em,
+                )
+
+            )
+            Text(
+                text = "sadipscing elitr, sed diam nonumy",
+                style = TextStyle(
+                    fontFamily = AppFontFamily,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight(500),
+                    letterSpacing = 0.03.em,
+                )
+
             )
         }
         Column(
             modifier = Modifier
-                .padding(horizontal = 17.dp)
+                .padding(horizontal = 17.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 700.dp, start = 166.dp)
+                    .padding(top = 740.dp)
             ) {
                 NavigationDot(
                     isSelected = true
@@ -128,29 +142,13 @@ fun Splash1_1(
                     isSelected = false
                 )
             }
-            Spacer(modifier = Modifier.height(40.dp))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(60.dp)
-                    .clip(shape = RoundedCornerShape(5.dp))
-                    .background(LightGreen)
-                    .clickable {
-                        onAuth1Click(Auth1NavData.toString())
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Get started",
-                    style = TextStyle(
-                        color = Color.White,
-                        fontFamily = AppFontFamily,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight(600)
-                    )
-                )
-            }
+            Spacer(modifier = Modifier.height(32.dp))
 
+            NavigationButton(
+                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
+                modifier = Modifier,
+                label = "Get started"
+            )
         }
     }
 }
