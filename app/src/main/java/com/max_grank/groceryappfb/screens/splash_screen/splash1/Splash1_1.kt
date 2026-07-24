@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -34,6 +35,7 @@ import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.navigation.data.Auth1NavData
 import com.max_grank.groceryappfb.navigation.data.Auth1_LoginNavData
 import com.max_grank.groceryappfb.ui.theme.AppFontFamily
+import com.max_grank.groceryappfb.ui.theme.LightBG
 import com.max_grank.groceryappfb.ui.theme.LightGreen
 import com.max_grank.groceryappfb.utils.NavigationButton
 import com.max_grank.groceryappfb.utils.NavigationDot
@@ -47,8 +49,11 @@ fun Splash1_1(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .background(LightBG)
     ) {
-        Box()
+        Box(
+
+        )
         {
             Image(
                 painter = painterResource(
@@ -58,6 +63,7 @@ fun Splash1_1(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
+                    .offset(x = (0).dp, y = (90).dp)
             )
         }
         Box(
@@ -104,7 +110,6 @@ fun Splash1_1(
                     fontWeight = FontWeight(500),
                     letterSpacing = 0.03.em,
                 )
-
             )
             Text(
                 text = "sadipscing elitr, sed diam nonumy",
@@ -142,13 +147,13 @@ fun Splash1_1(
                     isSelected = false
                 )
             }
-            Spacer(modifier = Modifier.height(32.dp))
+         //   Spacer(modifier = Modifier.height(32.dp))
 
-            NavigationButton(
-                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
-                modifier = Modifier,
-                label = "Get started"
-            )
+//            NavigationButton(
+//                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
+//                modifier = Modifier,
+//                label = "Get started"
+//            )
         }
     }
 }

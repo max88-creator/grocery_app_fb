@@ -22,9 +22,9 @@ fun FilterCard() {
             FilterTopElement()
         },
         bottomBar = {
-            BottomPrimaryButton(
-                label = "Apply filter"
-            )
+//            BottomPrimaryButton(
+//                label = "Apply filter"
+//            )
         }
         ) { paddingValues ->
         Column(

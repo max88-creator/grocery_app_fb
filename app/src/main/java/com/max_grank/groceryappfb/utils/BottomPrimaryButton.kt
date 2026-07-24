@@ -16,17 +16,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.max_grank.groceryappfb.navigation.NavRoutes
 import com.max_grank.groceryappfb.ui.theme.AppFontFamily
 import com.max_grank.groceryappfb.ui.theme.LightGreen
 
 @Composable
 fun BottomPrimaryButton(
-    label: String
+    label: String,
+    onNavClick: (String) -> Unit
 ) {
 
     val bottomPadding = WindowInsets
@@ -40,9 +43,11 @@ fun BottomPrimaryButton(
                 bottom = bottomPadding + 36.dp,
                 start = 17.dp, end = 17.dp
             )
+            .clip(shape = RoundedCornerShape(5.dp))
             .background(LightGreen)
-            .clickable{
 
+            .clickable {
+                onNavClick(NavRoutes.Auth1.route)
             }
     ) {
         Surface(
@@ -59,7 +64,7 @@ fun BottomPrimaryButton(
         ) {
             Box(
                 modifier = Modifier
-                    .height(60.dp)   ,
+                    .height(60.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

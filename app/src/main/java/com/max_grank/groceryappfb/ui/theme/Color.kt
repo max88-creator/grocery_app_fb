@@ -18,3 +18,6 @@ val ThinBorder = Color(0xFFEBEBEB)
 val FilledStar = Color(0xFFFFC107)
 val LightBlue = Color(0xFF407EC7)
 val AlphaGray = Color(0xFFC4C4C4)
+
+val BGGray = Color(0xFF6F6F6F)
+val LightBG = Color(0xFFF5F5F5)

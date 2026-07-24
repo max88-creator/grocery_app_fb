@@ -28,7 +28,7 @@ import com.max_grank.groceryappfb.utils.NavigationDot
 //Finish 17:24
 @Composable
 fun Splash2_1(
-    onAuth1Click: (String) -> Unit
+
 ) {
     Box(
         modifier = Modifier
@@ -114,11 +114,7 @@ fun Splash2_1(
                 )
             }
             Spacer(modifier = Modifier.height(32.dp))
-            NavigationButton(
-                onNavigationClick = { onAuth1Click(NavRoutes.Auth1.route) },
-                modifier = Modifier,
-                label = "Get started"
-            )
+
         }
     }
 }

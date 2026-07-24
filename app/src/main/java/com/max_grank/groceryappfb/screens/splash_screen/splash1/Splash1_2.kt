@@ -42,6 +42,7 @@ fun Splash1_2(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .height(896.dp)
     ) {
         Box()
         {
